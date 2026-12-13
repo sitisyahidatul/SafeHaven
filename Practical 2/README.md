@@ -17,11 +17,9 @@ Device feature: **location** (geolocator). All shelters and accounts are stored 
 ## Run it
 
 ```bash
-flutter create disaster_shelter_locator      # creates android/ ios/ web/ etc.
-# copy this project's lib/, assets/ and pubspec.yaml over the new project
-cd disaster_shelter_locator
 flutter pub get
-flutter run                                  # or: flutter run -d chrome
+dart run sqflite_common_ffi_web:setup     # first time only, for Chrome
+flutter run -d chrome --web-port 8080
 ```
 
 ## Demo accounts (created the first time the app runs)
