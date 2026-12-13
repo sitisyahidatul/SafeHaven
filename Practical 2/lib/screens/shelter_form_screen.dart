@@ -331,10 +331,13 @@ class _ShelterFormScreenState extends State<ShelterFormScreen> {
                     const SizedBox(height: 8),
                     Container(
                       decoration: AppTheme.card(),
-                      child: SwitchListTile(
-                        title: const Text('Shelter is open'),
-                        value: _isOpen,
-                        onChanged: (v) => setState(() => _isOpen = v),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: SwitchListTile(
+                          title: const Text('Shelter is open'),
+                          value: _isOpen,
+                          onChanged: (v) => setState(() => _isOpen = v),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 22),
