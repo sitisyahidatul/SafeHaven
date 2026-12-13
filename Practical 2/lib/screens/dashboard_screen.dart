@@ -339,7 +339,11 @@ class _ProfileTab extends StatelessWidget {
         const SizedBox(height: 16),
         Container(
           decoration: AppTheme.card(),
-          child: Column(
+          // Transparent Material under the card so the ListTiles can paint
+          // their ink splashes (removes the "ListTile background" warning).
+          child: Material(
+            color: Colors.transparent,
+            child: Column(
             children: [
               ListTile(
                 leading:
@@ -432,9 +436,9 @@ class _ProfileTab extends StatelessWidget {
               ),
             ],
           ),
+          ),
         ),
       ],
     );
   }
 }
-
