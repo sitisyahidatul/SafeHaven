@@ -48,7 +48,10 @@ class _ShelterLoaderState extends State<ShelterLoader> {
 
   void _reload() {
     if (!mounted) return;
-    setState(() => _future = _store.loadShelters());
+    // Braces are needed: setState must not return the Future.
+    setState(() {
+      _future = _store.loadShelters();
+    });
   }
 
   @override
@@ -154,3 +157,4 @@ class _Message extends StatelessWidget {
     );
   }
 }
+      
