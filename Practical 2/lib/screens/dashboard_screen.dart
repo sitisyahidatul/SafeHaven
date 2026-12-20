@@ -10,6 +10,7 @@ import '../widgets/shelter_loader.dart';
 import 'shelter_detail_screen.dart';
 import 'shelter_form_screen.dart';
 import 'shelter_list_screen.dart';
+import '../widgets/offline_banner.dart';
 
 /// Screen 3 - Dashboard: summary + BottomNavigationBar (Home / Shelters / Profile).
 class DashboardScreen extends StatefulWidget {
@@ -34,12 +35,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final titles = ['SafeHaven', 'Nearby shelters', 'Profile'];
     return Scaffold(
       appBar: AppBar(title: Text(titles[_tab])),
-      body: IndexedStack(
-        index: _tab,
+      body: Column(
         children: [
-          _HomeTab(onSeeAll: () => setState(() => _tab = 1)),
-          const ShelterListScreen(),
-          _ProfileTab(onChanged: () => setState(() {})),
+          const OfflineBanner(),
+          Expanded(
+            child: IndexedStack(
+              index: _tab,
+              children: [
+                _HomeTab(onSeeAll: () => setState(() => _tab = 1)),
+                const ShelterListScreen(),
+                _ProfileTab(onChanged: () => setState(() {})),
+              ],
+            ),
+          ),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
