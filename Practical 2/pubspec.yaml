@@ -15,6 +15,7 @@ dependencies:
   path: ^1.9.0
   crypto: ^3.0.3
   sqflite_common_ffi_web: any # lets sqflite run in Chrome
+  connectivity_plus: ^6.0.3
 
 dev_dependencies:
   flutter_test:
